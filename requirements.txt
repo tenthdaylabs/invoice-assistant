@@ -1,5 +1,5 @@
 fastapi>=0.110,<1
-uvicorn>=0.27
+uvicorn>=0.55.0
 python-multipart>=0.0.9
 pdfplumber>=0.11
 pypdfium2>=5.15.2
