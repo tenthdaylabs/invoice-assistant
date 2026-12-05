@@ -156,7 +156,7 @@ def evaluate(engine: Engine | str = "offline", samples: Path = SAMPLES, settings
     summary = {
         "engine": eng.name, "engine_detail": getattr(eng, "detail", eng.name),
         "ocr_available": document.tesseract_available(),
-        "run_at": datetime.now().isoformat(timespec="seconds"), "invoices": len(rows),
+        "run_at": datetime.now().astimezone().isoformat(timespec="seconds"), "invoices": len(rows),
         "passed": sum(r["pass"] for r in rows),
         "all_fields_right": sum(not r["wrong_fields"] for r in rows),
         "flagged": sum(bool(r["flags"]) for r in rows),
@@ -180,9 +180,11 @@ def to_markdown(rep: dict) -> str:
     L = [f"# Evaluation: {s['engine_detail']} engine", "",
          f"Run at {s['run_at']} on {s['invoices']} sample invoices (all invented). "
          f"OCR available: {'yes' if s['ocr_available'] else 'no'}.", "",
-         "Read this first: the offline rules were written while looking at these sample layouts, except "
-         "inv16 and inv17, which use a layout the rules were not tuned for. So the offline numbers are a best case. "
-         "Expect worse results on invoices from other suppliers.", "",
+         ("Read this first: the offline rules were written while looking at these sample layouts, except "
+          "inv16 and inv17, which use a layout the rules were not tuned for. So the offline numbers are a best case. "
+          "Expect worse results on invoices from other suppliers." if s["engine"] == "offline" else
+          "Read this first: the model was not tuned on these samples (one generic prompt), but 17 invented invoices "
+          "are a small test. Model answers can change between runs and model versions."), "",
          "## Summary", "",
          f"- Invoices with every field right: {s['all_fields_right']} of {s['invoices']}",
          f"- Invoices that passed (every field right and every known problem caught): {s['passed']} of {s['invoices']}",
@@ -209,6 +211,15 @@ def to_markdown(rep: dict) -> str:
         L.append(f"| {r['id']} | {', '.join(r['tags'])} | {r['source']} | {r['fields_right']}/{r['fields_total']} | "
                  f"{', '.join(r['flags']) or 'none'} | {'PASS' if r['pass'] else 'FAIL'}: {r['outcome']} | {r['seconds']} | "
                  f"{'' if c is None else f'{c:.5f}'} |")
+    hard = {r["id"]: r for r in rep["invoices"] if r["id"] in ("inv06", "inv16", "inv17")}
+    if hard:
+        L += ["", "## The three hardest cases", ""]
+        for k in ("inv06", "inv16", "inv17"):
+            if k in hard:
+                r = hard[k]
+                L.append(f"- **{k}** ({r['note']}) Read from {r['source']}: {r['fields_right']}/{r['fields_total']} fields right, "
+                         f"flags: {', '.join(r['flags']) or 'none'}. {'PASS' if r['pass'] else 'FAIL'}: {r['outcome']}."
+                         + (f" Wrong: {'; '.join(r['reasons'])}." if r['reasons'] else ""))
     fails = [r for r in rep["invoices"] if r["reasons"]]
     if fails:
         L += ["", "## What went wrong", ""]

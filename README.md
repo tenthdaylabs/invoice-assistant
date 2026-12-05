@@ -64,6 +64,22 @@ There are two reading engines behind one interface (`app/engines/`).
   confidence for each field. It needs an API key and each invoice costs money. The evaluation report counts the
   tokens and the cost.
 
+Measured on the 17 sample invoices on 2026-12-05 (reports in `reports/`):
+
+| | Offline engine | Language model engine (default model) |
+|---|---|---|
+| Invoices with every field right | 14 of 17 | 14 of 17 |
+| Fields right | 166 of 187 (89%) | 184 of 187 (98%) |
+| Invoices with a wrong field that was not flagged | 1 | 0 |
+| Planted problems caught by the checks | 7 of 7 | 6 of 7 |
+| Low resolution photo (inv06) | 4 of 11 fields | 11 of 11 |
+| Layout the rules were not written for (inv16, inv17) | 4 of 11 each | 11 and 10 of 11 |
+| Seconds per invoice | 0.2 | 3.5 |
+| Cost | none | $0.0426 for the 17, about $0.0025 per invoice |
+
+The model's three misses are all the same: it left the currency empty on Indian invoices that do not print it
+(it was told not to guess). The checks flag that as a missing required field.
+
 Both engines feed the same checks and the same review screen. The checks do not trust either engine.
 
 ## Configuration
@@ -125,8 +141,12 @@ GitHub Actions runs the tests and the offline evaluation on every push and once 
   real invoices from new suppliers. This is the main reason the language model engine exists.
 - OCR on a low resolution photo gets many fields wrong. One error, a stray space inside an invoice number, is
   not flagged by any check: only the person comparing with the page can catch it.
-- The language model engine has only been tested against a fake provider so far. Its accuracy and cost on the
-  samples have not been measured yet.
+- The language model engine was measured once, on 17 invented invoices, with one model (table above). That is a
+  small test. Answers can change between runs and model versions, so keep the checks and the person in the loop.
+- The language model engine leaves the currency empty when it is not printed, and it does not raise the
+  day/month doubt: on the US invoice (inv10) it read 12/02/2026 right, but the planted "which order?" flag did not fire.
+- Offline numbers depend on the Tesseract version: with Tesseract 4.1 the stray space in inv06 was flagged as low
+  confidence, with 5.3 it was not.
 - Day and month order is assumed from the currency: day first for INR, EUR and GBP, month first for USD (and flagged).
 - Multi-rate GST invoices (different rates on different lines) will fail the tax maths check, because the check
   compares each tax line with the whole subtotal.

@@ -1,0 +1,1940 @@
+{
+  "summary": {
+    "engine": "model",
+    "engine_detail": "model (gemini-flash-lite)",
+    "ocr_available": true,
+    "run_at": "2026-12-05T06:52:32+00:00",
+    "invoices": 17,
+    "passed": 13,
+    "all_fields_right": 14,
+    "flagged": 8,
+    "with_wrong_fields": 3,
+    "wrong_and_not_flagged": 0,
+    "known_problems": 7,
+    "known_problems_caught": 6,
+    "fields_right": 184,
+    "fields_total": 187,
+    "seconds_total": 58.91,
+    "seconds_per_invoice": 3.47,
+    "tokens_in": 45306,
+    "tokens_out": 11595,
+    "cost_usd": 0.042578,
+    "outcomes": {
+      "right, no flags": 9,
+      "wrong, and every wrong field was flagged": 3,
+      "right, flagged for a look": 5
+    },
+    "cost_source": [
+      "provider"
+    ],
+    "model": "google/gemini-3.5-flash-lite",
+    "stopped": null,
+    "samples_total": 17
+  },
+  "per_field": {
+    "supplier_name": 1.0,
+    "supplier_tax_id": 1.0,
+    "invoice_number": 1.0,
+    "invoice_date": 1.0,
+    "due_date": 1.0,
+    "po_number": 1.0,
+    "currency": 0.824,
+    "line_items": 1.0,
+    "subtotal": 1.0,
+    "tax_lines": 1.0,
+    "total": 1.0
+  },
+  "invoices": [
+    {
+      "id": "inv01",
+      "file": "inv01.pdf",
+      "note": "Clean text PDF, CGST and SGST.",
+      "tags": [
+        "clean"
+      ],
+      "source": "image",
+      "seconds": 4.02,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "right, no flags",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Bluegrain Office Supplies",
+          "expected": "Bluegrain Office Supplies",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "36BLGRN4821K1ZR",
+          "expected": "36BLGRN4821K1ZR",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "BOS/26-27/0412",
+          "expected": "BOS/26-27/0412",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-03",
+          "expected": "2026-11-03",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-03",
+          "expected": "2026-12-03",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7781",
+          "expected": "PO-7781",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "4 lines",
+          "expected": "4 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "19980.0",
+          "expected": "19980.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 9.0% 1798.2, SGST 9.0% 1798.2",
+          "expected": "CGST 9.0% 1798.2, SGST 9.0% 1798.2",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "23576.4",
+          "expected": "23576.4",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2686,
+        "tokens_out": 648,
+        "cost_usd_from_config": 0.002426,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002426,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv02",
+      "file": "inv02.pdf",
+      "note": "Clean text PDF, IGST, labels sit above the values.",
+      "tags": [
+        "clean",
+        "labels above values"
+      ],
+      "source": "image",
+      "seconds": 2.99,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "right, no flags",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Neem Tree Logistics",
+          "expected": "Neem Tree Logistics",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "29NEMTL5530Q1Z5",
+          "expected": "29NEMTL5530Q1Z5",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "NTL-2611-0087",
+          "expected": "NTL-2611-0087",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-07",
+          "expected": "2026-11-07",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-22",
+          "expected": "2026-11-22",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7790",
+          "expected": "PO-7790",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "49850.0",
+          "expected": "49850.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "IGST 18.0% 8973.0",
+          "expected": "IGST 18% 8973.0",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "58823.0",
+          "expected": "58823.0",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2560,
+        "tokens_out": 538,
+        "cost_usd_from_config": 0.002113,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002113,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv03",
+      "file": "inv03.pdf",
+      "note": "Clean text PDF, services with SAC codes, 8 lines.",
+      "tags": [
+        "clean",
+        "services"
+      ],
+      "source": "image",
+      "seconds": 3.65,
+      "fields_right": 10,
+      "fields_total": 11,
+      "wrong_fields": [
+        "currency"
+      ],
+      "wrong_not_flagged": [],
+      "flags": [
+        "required_fields"
+      ],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "wrong, and every wrong field was flagged",
+      "pass": false,
+      "reasons": [
+        "Currency: read 'empty', expected 'INR'"
+      ],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "COPPERKETTLE IT SERVICES",
+          "expected": "Copperkettle IT Services",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "36CPKTL7712H1ZF",
+          "expected": "36CPKTL7712H1ZF",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "CKIT/1187",
+          "expected": "CKIT/1187",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-05",
+          "expected": "2026-11-05",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-20",
+          "expected": "2026-11-20",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "SR-2041",
+          "expected": "SR-2041",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": false,
+          "flagged": true,
+          "got": "empty",
+          "expected": "INR",
+          "confidence": 0.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "8 lines",
+          "expected": "8 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "48680.0",
+          "expected": "48680.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 9.0% 4381.2, SGST 9.0% 4381.2",
+          "expected": "CGST 9.0% 4381.2, SGST 9.0% 4381.2",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "57442.4",
+          "expected": "57442.4",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2712,
+        "tokens_out": 903,
+        "cost_usd_from_config": 0.003071,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.003071,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv04",
+      "file": "inv04.pdf",
+      "note": "Two page invoice, 28 lines.",
+      "tags": [
+        "two pages"
+      ],
+      "source": "image",
+      "seconds": 6.23,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "right, no flags",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Ninefold Packaging",
+          "expected": "Ninefold Packaging",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "27NNFLD3349P1ZI",
+          "expected": "27NNFLD3349P1ZI",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "NFP/2026/3318",
+          "expected": "NFP/2026/3318",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-09",
+          "expected": "2026-11-09",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-09",
+          "expected": "2026-12-09",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7802",
+          "expected": "PO-7802",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "28 lines",
+          "expected": "28 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "274565.0",
+          "expected": "274565.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "IGST 12.0% 32947.8",
+          "expected": "IGST 12% 32947.8",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "307512.8",
+          "expected": "307512.8",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 4661,
+        "tokens_out": 2210,
+        "cost_usd_from_config": 0.006923,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.006923,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv05",
+      "file": "inv05.pdf",
+      "note": "Scanned page, grey, skewed 1.3 degrees, image only PDF.",
+      "tags": [
+        "scanned",
+        "skewed",
+        "no text layer"
+      ],
+      "source": "image",
+      "seconds": 5.68,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "right, no flags",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Brightloom Textiles",
+          "expected": "Brightloom Textiles",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "36BRLMT2208C1Z2",
+          "expected": "36BRLMT2208C1Z2",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "BLT-0931",
+          "expected": "BLT-0931",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-12",
+          "expected": "2026-11-12",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-27",
+          "expected": "2026-11-27",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7811",
+          "expected": "PO-7811",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "41400.0",
+          "expected": "41400.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 2.5% 1035.0, SGST 2.5% 1035.0",
+          "expected": "CGST 2.5% 1035.0, SGST 2.5% 1035.0",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "43470.0",
+          "expected": "43470.0",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2218,
+        "tokens_out": 576,
+        "cost_usd_from_config": 0.002105,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002105,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv06",
+      "file": "inv06.jpg",
+      "note": "Low resolution phone photo, JPEG, about 720 x 1020 px.",
+      "tags": [
+        "photo",
+        "low resolution"
+      ],
+      "source": "image",
+      "seconds": 4.04,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "right, no flags",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Riverbend Hardware Mart",
+          "expected": "Riverbend Hardware Mart",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "36RVBND9031M1Z6",
+          "expected": "36RVBND9031M1Z6",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "RHM-55120",
+          "expected": "RHM-55120",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-14",
+          "expected": "2026-11-14",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-14",
+          "expected": "2026-12-14",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7815",
+          "expected": "PO-7815",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "9050.0",
+          "expected": "9050.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 9.0% 814.5, SGST 9.0% 814.5",
+          "expected": "CGST 9.0% 814.5, SGST 9.0% 814.5",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "10679.0",
+          "expected": "10679.0",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2218,
+        "tokens_out": 570,
+        "cost_usd_from_config": 0.00209,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.00209,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv07",
+      "file": "inv07.pdf",
+      "note": "Printed total is 1,000 more than subtotal plus tax.",
+      "tags": [
+        "totals do not add up"
+      ],
+      "source": "image",
+      "seconds": 2.91,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [
+        "total_matches"
+      ],
+      "expected_flags": [
+        "total_matches"
+      ],
+      "expected_flags_missed": [],
+      "outcome": "right, flagged for a look",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Saffron Desk Furniture",
+          "expected": "Saffron Desk Furniture",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "36SFRND6604L1ZR",
+          "expected": "36SFRND6604L1ZR",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "SDF/0219",
+          "expected": "SDF/0219",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-15",
+          "expected": "2026-11-15",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-30",
+          "expected": "2026-11-30",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7820",
+          "expected": "PO-7820",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "92800.0",
+          "expected": "92800.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 9.0% 8352.0, SGST 9.0% 8352.0",
+          "expected": "CGST 9.0% 8352.0, SGST 9.0% 8352.0",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": true,
+          "got": "110504.0",
+          "expected": "110504.0",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2634,
+        "tokens_out": 572,
+        "cost_usd_from_config": 0.00222,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.00222,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv08",
+      "file": "inv08.pdf",
+      "note": "The bill has no invoice number at all.",
+      "tags": [
+        "missing invoice number"
+      ],
+      "source": "image",
+      "seconds": 2.97,
+      "fields_right": 10,
+      "fields_total": 11,
+      "wrong_fields": [
+        "currency"
+      ],
+      "wrong_not_flagged": [],
+      "flags": [
+        "required_fields"
+      ],
+      "expected_flags": [
+        "required_fields"
+      ],
+      "expected_flags_missed": [],
+      "outcome": "wrong, and every wrong field was flagged",
+      "pass": false,
+      "reasons": [
+        "Currency: read 'empty', expected 'INR'"
+      ],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "LAKESIDE PRINT HOUSE",
+          "expected": "Lakeside Print House",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "36LKSDP1190T1ZG",
+          "expected": "36LKSDP1190T1ZG",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": true,
+          "got": "empty",
+          "expected": "empty",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-16",
+          "expected": "2026-11-16",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-01",
+          "expected": "2026-12-01",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7824",
+          "expected": "PO-7824",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": false,
+          "flagged": true,
+          "got": "empty",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "10700.0",
+          "expected": "10700.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 9.0% 963.0, SGST 9.0% 963.0",
+          "expected": "CGST 9.0% 963.0, SGST 9.0% 963.0",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "12626.0",
+          "expected": "12626.0",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2540,
+        "tokens_out": 578,
+        "cost_usd_from_config": 0.002207,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002207,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv09",
+      "file": "inv09.pdf",
+      "note": "Dates written as '5th Nov. 2026' and '20.11.26'.",
+      "tags": [
+        "unusual dates"
+      ],
+      "source": "image",
+      "seconds": 2.82,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "right, no flags",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Tamarind Catering Co",
+          "expected": "Tamarind Catering Co",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "36TMRND4476F1ZE",
+          "expected": "36TMRND4476F1ZE",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "TCC-881",
+          "expected": "TCC-881",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-05",
+          "expected": "2026-11-05",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-20",
+          "expected": "2026-11-20",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7827",
+          "expected": "PO-7827",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "16800.0",
+          "expected": "16800.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 2.5% 420.0, SGST 2.5% 420.0",
+          "expected": "CGST 2.5% 420.0, SGST 2.5% 420.0",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "17640.0",
+          "expected": "17640.0",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2627,
+        "tokens_out": 564,
+        "cost_usd_from_config": 0.002198,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002198,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv10",
+      "file": "inv10.pdf",
+      "note": "USD, sales tax, due date 12/02/2026 in month/day order.",
+      "tags": [
+        "foreign currency",
+        "US date"
+      ],
+      "source": "image",
+      "seconds": 2.96,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [],
+      "expected_flags": [
+        "date_order_ambiguous"
+      ],
+      "expected_flags_missed": [
+        "date_order_ambiguous"
+      ],
+      "outcome": "right, no flags",
+      "pass": false,
+      "reasons": [
+        "Known problem not caught: date_order_ambiguous"
+      ],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Maple & Moss Print Co",
+          "expected": "Maple & Moss Print Co",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "84-1234567",
+          "expected": "84-1234567",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "MM-20931",
+          "expected": "MM-20931",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-12",
+          "expected": "2026-11-12",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-02",
+          "expected": "2026-12-02",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7833",
+          "expected": "PO-7833",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "USD",
+          "expected": "USD",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "731.5",
+          "expected": "731.5",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "Sales tax 8.25% 60.35",
+          "expected": "Sales tax 8.25% 60.35",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "791.85",
+          "expected": "791.85",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2524,
+        "tokens_out": 540,
+        "cost_usd_from_config": 0.002107,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002107,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv11",
+      "file": "inv11.pdf",
+      "note": "EUR with 1.234,56 number format and 19% VAT.",
+      "tags": [
+        "foreign currency",
+        "comma decimals"
+      ],
+      "source": "image",
+      "seconds": 2.8,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "right, no flags",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Kleinhaus Werkzeug GmbH",
+          "expected": "Kleinhaus Werkzeug GmbH",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "DE123456789",
+          "expected": "DE123456789",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "RE-2026-1144",
+          "expected": "RE-2026-1144",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-18",
+          "expected": "2026-11-18",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-02",
+          "expected": "2026-12-02",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7840",
+          "expected": "PO-7840",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "EUR",
+          "expected": "EUR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "1496.1",
+          "expected": "1496.1",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "VAT 19.0% 284.26",
+          "expected": "VAT 19% 284.26",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "1780.36",
+          "expected": "1780.36",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2534,
+        "tokens_out": 545,
+        "cost_usd_from_config": 0.002123,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002123,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv12",
+      "file": "inv12.pdf",
+      "note": "Same supplier and invoice number as inv01, sent again.",
+      "tags": [
+        "duplicate"
+      ],
+      "source": "image",
+      "seconds": 3.07,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [
+        "duplicate"
+      ],
+      "expected_flags": [
+        "duplicate"
+      ],
+      "expected_flags_missed": [],
+      "outcome": "right, flagged for a look",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Bluegrain Office Supplies",
+          "expected": "Bluegrain Office Supplies",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": true,
+          "got": "36BLGRN4821K1ZR",
+          "expected": "36BLGRN4821K1ZR",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": true,
+          "got": "BOS/26-27/0412",
+          "expected": "BOS/26-27/0412",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-03",
+          "expected": "2026-11-03",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-03",
+          "expected": "2026-12-03",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7781",
+          "expected": "PO-7781",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "4 lines",
+          "expected": "4 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "19980.0",
+          "expected": "19980.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 9.0% 1798.2, SGST 9.0% 1798.2",
+          "expected": "CGST 9.0% 1798.2, SGST 9.0% 1798.2",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "23576.4",
+          "expected": "23576.4",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2686,
+        "tokens_out": 660,
+        "cost_usd_from_config": 0.002456,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002456,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv13",
+      "file": "inv13.pdf",
+      "note": "GBP with 20% VAT, VAT number printed with spaces, no PO.",
+      "tags": [
+        "foreign currency",
+        "no PO"
+      ],
+      "source": "image",
+      "seconds": 2.78,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [
+        "empty_fields"
+      ],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "right, flagged for a look",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Quietwater Software Ltd",
+          "expected": "Quietwater Software Ltd",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "GB 123 4567 89",
+          "expected": "GB123456789",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "QW-INV-0712",
+          "expected": "QW-INV-0712",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-28",
+          "expected": "2026-11-28",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-28",
+          "expected": "2026-12-28",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": true,
+          "got": "empty",
+          "expected": "empty",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "GBP",
+          "expected": "GBP",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "2534.0",
+          "expected": "2534.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "VAT 20.0% 506.8",
+          "expected": "VAT 20% 506.8",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "3040.8",
+          "expected": "3040.8",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2500,
+        "tokens_out": 520,
+        "cost_usd_from_config": 0.00205,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.00205,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv14",
+      "file": "inv14.pdf",
+      "note": "GSTIN check digit is wrong and the due date is before the invoice date.",
+      "tags": [
+        "bad tax id",
+        "due before invoice date"
+      ],
+      "source": "image",
+      "seconds": 3.03,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [
+        "date_sanity",
+        "tax_id_format"
+      ],
+      "expected_flags": [
+        "tax_id_format",
+        "date_sanity"
+      ],
+      "expected_flags_missed": [],
+      "outcome": "right, flagged for a look",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Coralreef Cleaning Services",
+          "expected": "Coralreef Cleaning Services",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": true,
+          "got": "36CRLRF5521D1ZY",
+          "expected": "36CRLRF5521D1ZY",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "CRC-4410",
+          "expected": "CRC-4410",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": true,
+          "got": "2026-11-20",
+          "expected": "2026-11-20",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": true,
+          "got": "2026-11-10",
+          "expected": "2026-11-10",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7851",
+          "expected": "PO-7851",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "13700.0",
+          "expected": "13700.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 9.0% 1233.0, SGST 9.0% 1233.0",
+          "expected": "CGST 9.0% 1233.0, SGST 9.0% 1233.0",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "16166.0",
+          "expected": "16166.0",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2568,
+        "tokens_out": 573,
+        "cost_usd_from_config": 0.002203,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002203,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv15",
+      "file": "inv15.pdf",
+      "note": "Says 9% CGST and SGST but the amounts are worked out at 6%.",
+      "tags": [
+        "tax maths wrong"
+      ],
+      "source": "image",
+      "seconds": 2.67,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [
+        "tax_maths"
+      ],
+      "expected_flags": [
+        "tax_maths"
+      ],
+      "expected_flags_missed": [],
+      "outcome": "right, flagged for a look",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Hilltop Electricals",
+          "expected": "Hilltop Electricals",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "36HLTPE8810R1Z2",
+          "expected": "36HLTPE8810R1Z2",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "HE/26/1502",
+          "expected": "HE/26/1502",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-22",
+          "expected": "2026-11-22",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-07",
+          "expected": "2026-12-07",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7856",
+          "expected": "PO-7856",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "21210.0",
+          "expected": "21210.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": true,
+          "got": "CGST 9.0% 1272.6, SGST 9.0% 1272.6",
+          "expected": "CGST 9.0% 1272.6, SGST 9.0% 1272.6",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "23755.2",
+          "expected": "23755.2",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2643,
+        "tokens_out": 587,
+        "cost_usd_from_config": 0.00226,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.00226,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv16",
+      "file": "inv16.pdf",
+      "note": "A layout the rules were not written for: 'Document no.', 'Issued on', 'Net', 'Amount payable'.",
+      "tags": [
+        "layout not tuned for"
+      ],
+      "source": "image",
+      "seconds": 2.89,
+      "fields_right": 11,
+      "fields_total": 11,
+      "wrong_fields": [],
+      "wrong_not_flagged": [],
+      "flags": [],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "right, no flags",
+      "pass": true,
+      "reasons": [],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Pebblestone Pest Control",
+          "expected": "Pebblestone Pest Control",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "29PBLST3378N1Z0",
+          "expected": "29PBLST3378N1Z0",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PS-3021",
+          "expected": "PS-3021",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-24",
+          "expected": "2026-11-24",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-09",
+          "expected": "2026-12-09",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7860",
+          "expected": "PO-7860",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": true,
+          "flagged": false,
+          "got": "INR",
+          "expected": "INR",
+          "confidence": 0.9
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "2 lines",
+          "expected": "2 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "7000.0",
+          "expected": "7000.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "IGST 18.0% 1260.0",
+          "expected": "IGST 18% 1260.0",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "8260.0",
+          "expected": "8260.0",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2479,
+        "tokens_out": 468,
+        "cost_usd_from_config": 0.001914,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.001914,
+        "cost_source": "provider"
+      },
+      "notes": []
+    },
+    {
+      "id": "inv17",
+      "file": "inv17.pdf",
+      "note": "Same untuned layout, CGST and SGST.",
+      "tags": [
+        "layout not tuned for"
+      ],
+      "source": "image",
+      "seconds": 3.4,
+      "fields_right": 10,
+      "fields_total": 11,
+      "wrong_fields": [
+        "currency"
+      ],
+      "wrong_not_flagged": [],
+      "flags": [
+        "required_fields"
+      ],
+      "expected_flags": [],
+      "expected_flags_missed": [],
+      "outcome": "wrong, and every wrong field was flagged",
+      "pass": false,
+      "reasons": [
+        "Currency: read 'empty', expected 'INR'"
+      ],
+      "fields": {
+        "supplier_name": {
+          "right": true,
+          "flagged": false,
+          "got": "Sunflower Office Plants",
+          "expected": "Sunflower Office Plants",
+          "confidence": 1.0
+        },
+        "supplier_tax_id": {
+          "right": true,
+          "flagged": false,
+          "got": "36SNFLW6612J1ZB",
+          "expected": "36SNFLW6612J1ZB",
+          "confidence": 1.0
+        },
+        "invoice_number": {
+          "right": true,
+          "flagged": false,
+          "got": "SF/26/77",
+          "expected": "SF/26/77",
+          "confidence": 1.0
+        },
+        "invoice_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-11-25",
+          "expected": "2026-11-25",
+          "confidence": 1.0
+        },
+        "due_date": {
+          "right": true,
+          "flagged": false,
+          "got": "2026-12-10",
+          "expected": "2026-12-10",
+          "confidence": 1.0
+        },
+        "po_number": {
+          "right": true,
+          "flagged": false,
+          "got": "PO-7862",
+          "expected": "PO-7862",
+          "confidence": 1.0
+        },
+        "currency": {
+          "right": false,
+          "flagged": true,
+          "got": "empty",
+          "expected": "INR",
+          "confidence": 1.0
+        },
+        "line_items": {
+          "right": true,
+          "flagged": false,
+          "got": "3 lines",
+          "expected": "3 lines",
+          "confidence": 1.0
+        },
+        "subtotal": {
+          "right": true,
+          "flagged": false,
+          "got": "9800.0",
+          "expected": "9800.0",
+          "confidence": 1.0
+        },
+        "tax_lines": {
+          "right": true,
+          "flagged": false,
+          "got": "CGST 6.0% 588.0, SGST 6.0% 588.0",
+          "expected": "CGST 6.0% 588.0, SGST 6.0% 588.0",
+          "confidence": 1.0
+        },
+        "total": {
+          "right": true,
+          "flagged": false,
+          "got": "10976.0",
+          "expected": "10976.0",
+          "confidence": 1.0
+        }
+      },
+      "usage": {
+        "tokens_in": 2516,
+        "tokens_out": 543,
+        "cost_usd_from_config": 0.002112,
+        "model": "google/gemini-3.5-flash-lite",
+        "cost_usd": 0.002112,
+        "cost_source": "provider"
+      },
+      "notes": []
+    }
+  ]
+}
