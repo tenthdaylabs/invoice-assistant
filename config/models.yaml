@@ -44,12 +44,6 @@ models:
     usd_per_million_input: 0.40
     usd_per_million_output: 1.60
     checked: 2026-12-05
-  claude-haiku:
-    provider: openrouter
-    id: anthropic/claude-haiku-4.5
-    usd_per_million_input: 1.00
-    usd_per_million_output: 5.00
-    checked: 2026-12-05
   mistral-small:
     provider: openrouter
     id: mistralai/mistral-small-3.2-24b-instruct

@@ -76,8 +76,8 @@ Everything about engines and models lives in one file: `config/models.yaml`.
 - `providers`: base URL and the name of the environment variable that holds the key. The default provider is
   OpenRouter (OpenAI compatible), so one key reaches many models.
 - `models`: model ids with input and output prices per million tokens, and the date they were checked.
-  The listed models are `google/gemini-3.5-flash-lite` (default), `openai/gpt-4.1-mini`,
-  `anthropic/claude-haiku-4.5` and `mistralai/mistral-small-3.2-24b-instruct`, with prices from
+  The listed models are `google/gemini-3.5-flash-lite` (default), `openai/gpt-4.1-mini` and
+  `mistralai/mistral-small-3.2-24b-instruct`, with prices from
   OpenRouter's public model list on 2026-12-05. Prices change; check them before you rely on them.
 
 The key is read at run time from the environment, or from a `.env` file in the project folder, for example:
