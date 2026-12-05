@@ -78,7 +78,8 @@ Measured on the 17 sample invoices on 2026-12-05 (reports in `reports/`):
 | Cost | none | $0.0426 for the 17, about $0.0025 per invoice |
 
 The model's three misses are all the same: it left the currency empty on Indian invoices that do not print it
-(it was told not to guess). The checks flag that as a missing required field.
+(it was told not to guess). The checks flag that as a missing required field. In a later read of inv17 the same
+model did fill in INR: answers can change from one run to the next, even at temperature 0.
 
 Both engines feed the same checks and the same review screen. The checks do not trust either engine.
 
