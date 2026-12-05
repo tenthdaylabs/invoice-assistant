@@ -1,0 +1,44 @@
+{
+  "id": "inv16",
+  "file": "inv16.pdf",
+  "note": "A layout the rules were not written for: 'Document no.', 'Issued on', 'Net', 'Amount payable'.",
+  "tags": [
+    "layout not tuned for"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Pebblestone Pest Control",
+    "supplier_tax_id": "29PBLST3378N1Z0",
+    "invoice_number": "PS-3021",
+    "invoice_date": "2026-11-24",
+    "due_date": "2026-12-09",
+    "po_number": "PO-7860",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Quarterly pest control visit",
+        "code": "998531",
+        "quantity": 1,
+        "rate": 4200.0,
+        "amount": 4200.0
+      },
+      {
+        "description": "Termite treatment per sq ft",
+        "code": "998531",
+        "quantity": 800,
+        "rate": 3.5,
+        "amount": 2800.0
+      }
+    ],
+    "subtotal": 7000.0,
+    "tax_lines": [
+      {
+        "type": "IGST",
+        "rate": 18,
+        "amount": 1260.0
+      }
+    ],
+    "total": 8260.0
+  }
+}

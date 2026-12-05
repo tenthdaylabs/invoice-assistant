@@ -1,0 +1,58 @@
+{
+  "id": "inv05",
+  "file": "inv05.pdf",
+  "note": "Scanned page, grey, skewed 1.3 degrees, image only PDF.",
+  "tags": [
+    "scanned",
+    "skewed",
+    "no text layer"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Brightloom Textiles",
+    "supplier_tax_id": "36BRLMT2208C1Z2",
+    "invoice_number": "BLT-0931",
+    "invoice_date": "2026-11-12",
+    "due_date": "2026-11-27",
+    "po_number": "PO-7811",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Cotton poplin fabric, white",
+        "code": "5208",
+        "quantity": 120,
+        "rate": 145.0,
+        "amount": 17400.0
+      },
+      {
+        "description": "Rayon print fabric",
+        "code": "5408",
+        "quantity": 80,
+        "rate": 165.0,
+        "amount": 13200.0
+      },
+      {
+        "description": "Polyester lining",
+        "code": "5407",
+        "quantity": 150,
+        "rate": 72.0,
+        "amount": 10800.0
+      }
+    ],
+    "subtotal": 41400.0,
+    "tax_lines": [
+      {
+        "type": "CGST",
+        "rate": 2.5,
+        "amount": 1035.0
+      },
+      {
+        "type": "SGST",
+        "rate": 2.5,
+        "amount": 1035.0
+      }
+    ],
+    "total": 43470.0
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "inv08",
+  "file": "inv08.pdf",
+  "note": "The bill has no invoice number at all.",
+  "tags": [
+    "missing invoice number"
+  ],
+  "expect_flags": [
+    "required_fields"
+  ],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Lakeside Print House",
+    "supplier_tax_id": "36LKSDP1190T1ZG",
+    "invoice_number": null,
+    "invoice_date": "2026-11-16",
+    "due_date": "2026-12-01",
+    "po_number": "PO-7824",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Visiting cards, 2 names, 500 each",
+        "code": "998912",
+        "quantity": 2,
+        "rate": 650.0,
+        "amount": 1300.0
+      },
+      {
+        "description": "Brochure A4 tri-fold",
+        "code": "998912",
+        "quantity": 1000,
+        "rate": 6.5,
+        "amount": 6500.0
+      },
+      {
+        "description": "Standee 6x3 ft",
+        "code": "998912",
+        "quantity": 2,
+        "rate": 1450.0,
+        "amount": 2900.0
+      }
+    ],
+    "subtotal": 10700.0,
+    "tax_lines": [
+      {
+        "type": "CGST",
+        "rate": 9.0,
+        "amount": 963.0
+      },
+      {
+        "type": "SGST",
+        "rate": 9.0,
+        "amount": 963.0
+      }
+    ],
+    "total": 12626.0
+  }
+}

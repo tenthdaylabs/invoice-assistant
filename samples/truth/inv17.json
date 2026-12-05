@@ -1,0 +1,56 @@
+{
+  "id": "inv17",
+  "file": "inv17.pdf",
+  "note": "Same untuned layout, CGST and SGST.",
+  "tags": [
+    "layout not tuned for"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Sunflower Office Plants",
+    "supplier_tax_id": "36SNFLW6612J1ZB",
+    "invoice_number": "SF/26/77",
+    "invoice_date": "2026-11-25",
+    "due_date": "2026-12-10",
+    "po_number": "PO-7862",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Potted areca palm, large",
+        "code": "0602",
+        "quantity": 6,
+        "rate": 850.0,
+        "amount": 5100.0
+      },
+      {
+        "description": "Snake plant, medium",
+        "code": "0602",
+        "quantity": 10,
+        "rate": 320.0,
+        "amount": 3200.0
+      },
+      {
+        "description": "Monthly plant care",
+        "code": "998133",
+        "quantity": 1,
+        "rate": 1500.0,
+        "amount": 1500.0
+      }
+    ],
+    "subtotal": 9800.0,
+    "tax_lines": [
+      {
+        "type": "CGST",
+        "rate": 6.0,
+        "amount": 588.0
+      },
+      {
+        "type": "SGST",
+        "rate": 6.0,
+        "amount": 588.0
+      }
+    ],
+    "total": 10976.0
+  }
+}

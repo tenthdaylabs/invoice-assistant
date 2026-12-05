@@ -1,0 +1,52 @@
+{
+  "id": "inv11",
+  "file": "inv11.pdf",
+  "note": "EUR with 1.234,56 number format and 19% VAT.",
+  "tags": [
+    "foreign currency",
+    "comma decimals"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Kleinhaus Werkzeug GmbH",
+    "supplier_tax_id": "DE123456789",
+    "invoice_number": "RE-2026-1144",
+    "invoice_date": "2026-11-18",
+    "due_date": "2026-12-02",
+    "po_number": "PO-7840",
+    "currency": "EUR",
+    "line_items": [
+      {
+        "description": "Drehmomentschluessel torque wrench 1/2 in",
+        "code": "WZ-2201",
+        "quantity": 4,
+        "rate": 189.9,
+        "amount": 759.6
+      },
+      {
+        "description": "Steckschluesselsatz socket set 94 pc",
+        "code": "WZ-1094",
+        "quantity": 2,
+        "rate": 249.0,
+        "amount": 498.0
+      },
+      {
+        "description": "Werkzeugkoffer tool case",
+        "code": "WZ-0400",
+        "quantity": 3,
+        "rate": 79.5,
+        "amount": 238.5
+      }
+    ],
+    "subtotal": 1496.1,
+    "tax_lines": [
+      {
+        "type": "VAT",
+        "rate": 19,
+        "amount": 284.26
+      }
+    ],
+    "total": 1780.36
+  }
+}

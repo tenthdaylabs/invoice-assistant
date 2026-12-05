@@ -1,0 +1,56 @@
+{
+  "id": "inv09",
+  "file": "inv09.pdf",
+  "note": "Dates written as '5th Nov. 2026' and '20.11.26'.",
+  "tags": [
+    "unusual dates"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Tamarind Catering Co",
+    "supplier_tax_id": "36TMRND4476F1ZE",
+    "invoice_number": "TCC-881",
+    "invoice_date": "2026-11-05",
+    "due_date": "2026-11-20",
+    "po_number": "PO-7827",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Working lunch, veg",
+        "code": "996334",
+        "quantity": 45,
+        "rate": 220.0,
+        "amount": 9900.0
+      },
+      {
+        "description": "Tea and snacks",
+        "code": "996334",
+        "quantity": 90,
+        "rate": 60.0,
+        "amount": 5400.0
+      },
+      {
+        "description": "Bottled water 1 l",
+        "code": "996334",
+        "quantity": 60,
+        "rate": 25.0,
+        "amount": 1500.0
+      }
+    ],
+    "subtotal": 16800.0,
+    "tax_lines": [
+      {
+        "type": "CGST",
+        "rate": 2.5,
+        "amount": 420.0
+      },
+      {
+        "type": "SGST",
+        "rate": 2.5,
+        "amount": 420.0
+      }
+    ],
+    "total": 17640.0
+  }
+}

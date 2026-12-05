@@ -1,0 +1,54 @@
+{
+  "id": "inv10",
+  "file": "inv10.pdf",
+  "note": "USD, sales tax, due date 12/02/2026 in month/day order.",
+  "tags": [
+    "foreign currency",
+    "US date"
+  ],
+  "expect_flags": [
+    "date_order_ambiguous"
+  ],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Maple & Moss Print Co",
+    "supplier_tax_id": "84-1234567",
+    "invoice_number": "MM-20931",
+    "invoice_date": "2026-11-12",
+    "due_date": "2026-12-02",
+    "po_number": "PO-7833",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Business cards, 500 count",
+        "code": "BC-500",
+        "quantity": 4,
+        "rate": 38.0,
+        "amount": 152.0
+      },
+      {
+        "description": "Trade show banner 33x80 in",
+        "code": "BN-3380",
+        "quantity": 2,
+        "rate": 145.0,
+        "amount": 290.0
+      },
+      {
+        "description": "Flyers 8.5x11 in, 1000 count",
+        "code": "FL-1000",
+        "quantity": 3,
+        "rate": 96.5,
+        "amount": 289.5
+      }
+    ],
+    "subtotal": 731.5,
+    "tax_lines": [
+      {
+        "type": "Sales tax",
+        "rate": 8.25,
+        "amount": 60.35
+      }
+    ],
+    "total": 791.85
+  }
+}

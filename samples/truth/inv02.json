@@ -1,0 +1,52 @@
+{
+  "id": "inv02",
+  "file": "inv02.pdf",
+  "note": "Clean text PDF, IGST, labels sit above the values.",
+  "tags": [
+    "clean",
+    "labels above values"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Neem Tree Logistics",
+    "supplier_tax_id": "29NEMTL5530Q1Z5",
+    "invoice_number": "NTL-2611-0087",
+    "invoice_date": "2026-11-07",
+    "due_date": "2026-11-22",
+    "po_number": "PO-7790",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Road freight Hyderabad to Bengaluru, 1 ton",
+        "code": "996511",
+        "quantity": 3,
+        "rate": 14500.0,
+        "amount": 43500.0
+      },
+      {
+        "description": "Loading and unloading charges",
+        "code": "996719",
+        "quantity": 3,
+        "rate": 1800.0,
+        "amount": 5400.0
+      },
+      {
+        "description": "Transit insurance",
+        "code": "997136",
+        "quantity": 1,
+        "rate": 950.0,
+        "amount": 950.0
+      }
+    ],
+    "subtotal": 49850.0,
+    "tax_lines": [
+      {
+        "type": "IGST",
+        "rate": 18,
+        "amount": 8973.0
+      }
+    ],
+    "total": 58823.0
+  }
+}

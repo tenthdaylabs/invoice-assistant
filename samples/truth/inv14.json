@@ -1,0 +1,60 @@
+{
+  "id": "inv14",
+  "file": "inv14.pdf",
+  "note": "GSTIN check digit is wrong and the due date is before the invoice date.",
+  "tags": [
+    "bad tax id",
+    "due before invoice date"
+  ],
+  "expect_flags": [
+    "tax_id_format",
+    "date_sanity"
+  ],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Coralreef Cleaning Services",
+    "supplier_tax_id": "36CRLRF5521D1ZY",
+    "invoice_number": "CRC-4410",
+    "invoice_date": "2026-11-20",
+    "due_date": "2026-11-10",
+    "po_number": "PO-7851",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Office deep cleaning, 2000 sq ft",
+        "code": "998533",
+        "quantity": 1,
+        "rate": 6500.0,
+        "amount": 6500.0
+      },
+      {
+        "description": "Washroom sanitisation",
+        "code": "998533",
+        "quantity": 4,
+        "rate": 900.0,
+        "amount": 3600.0
+      },
+      {
+        "description": "Carpet shampoo per sq ft",
+        "code": "998533",
+        "quantity": 600,
+        "rate": 6.0,
+        "amount": 3600.0
+      }
+    ],
+    "subtotal": 13700.0,
+    "tax_lines": [
+      {
+        "type": "CGST",
+        "rate": 9.0,
+        "amount": 1233.0
+      },
+      {
+        "type": "SGST",
+        "rate": 9.0,
+        "amount": 1233.0
+      }
+    ],
+    "total": 16166.0
+  }
+}

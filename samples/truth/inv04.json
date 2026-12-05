@@ -1,0 +1,226 @@
+{
+  "id": "inv04",
+  "file": "inv04.pdf",
+  "note": "Two page invoice, 28 lines.",
+  "tags": [
+    "two pages"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Ninefold Packaging",
+    "supplier_tax_id": "27NNFLD3349P1ZI",
+    "invoice_number": "NFP/2026/3318",
+    "invoice_date": "2026-11-09",
+    "due_date": "2026-12-09",
+    "po_number": "PO-7802",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Corrugated box 12x10x8 in, 5 ply",
+        "code": "4819",
+        "quantity": 500,
+        "rate": 18.5,
+        "amount": 9250.0
+      },
+      {
+        "description": "Corrugated box 14x12x10 in, 5 ply",
+        "code": "4819",
+        "quantity": 400,
+        "rate": 24.0,
+        "amount": 9600.0
+      },
+      {
+        "description": "Corrugated box 16x12x12 in, 5 ply",
+        "code": "4819",
+        "quantity": 300,
+        "rate": 29.0,
+        "amount": 8700.0
+      },
+      {
+        "description": "Corrugated box 18x14x12 in, 5 ply",
+        "code": "4819",
+        "quantity": 250,
+        "rate": 34.5,
+        "amount": 8625.0
+      },
+      {
+        "description": "Corrugated box 20x16x14 in, 5 ply",
+        "code": "4819",
+        "quantity": 200,
+        "rate": 41.0,
+        "amount": 8200.0
+      },
+      {
+        "description": "Corrugated box 24x18x18 in, 5 ply",
+        "code": "4819",
+        "quantity": 120,
+        "rate": 56.0,
+        "amount": 6720.0
+      },
+      {
+        "description": "Bubble wrap roll 1m x 50m",
+        "code": "3920",
+        "quantity": 30,
+        "rate": 640.0,
+        "amount": 19200.0
+      },
+      {
+        "description": "BOPP tape 2 in, brown",
+        "code": "3919",
+        "quantity": 240,
+        "rate": 32.0,
+        "amount": 7680.0
+      },
+      {
+        "description": "BOPP tape 2 in, clear",
+        "code": "3919",
+        "quantity": 240,
+        "rate": 32.0,
+        "amount": 7680.0
+      },
+      {
+        "description": "Fragile label roll",
+        "code": "4821",
+        "quantity": 40,
+        "rate": 95.0,
+        "amount": 3800.0
+      },
+      {
+        "description": "Stretch film 18 in",
+        "code": "3920",
+        "quantity": 60,
+        "rate": 410.0,
+        "amount": 24600.0
+      },
+      {
+        "description": "Paper void fill, 10 kg",
+        "code": "4808",
+        "quantity": 25,
+        "rate": 380.0,
+        "amount": 9500.0
+      },
+      {
+        "description": "Pallet wrap 20 in",
+        "code": "3920",
+        "quantity": 40,
+        "rate": 455.0,
+        "amount": 18200.0
+      },
+      {
+        "description": "Edge protector 1 m",
+        "code": "4823",
+        "quantity": 300,
+        "rate": 14.0,
+        "amount": 4200.0
+      },
+      {
+        "description": "Kraft paper roll 36 in",
+        "code": "4804",
+        "quantity": 12,
+        "rate": 1150.0,
+        "amount": 13800.0
+      },
+      {
+        "description": "Strapping roll 12 mm",
+        "code": "3920",
+        "quantity": 20,
+        "rate": 720.0,
+        "amount": 14400.0
+      },
+      {
+        "description": "Strapping seals, box of 1000",
+        "code": "7326",
+        "quantity": 5,
+        "rate": 640.0,
+        "amount": 3200.0
+      },
+      {
+        "description": "Box cutter",
+        "code": "8211",
+        "quantity": 30,
+        "rate": 85.0,
+        "amount": 2550.0
+      },
+      {
+        "description": "Shipping label A6, 500",
+        "code": "4821",
+        "quantity": 20,
+        "rate": 450.0,
+        "amount": 9000.0
+      },
+      {
+        "description": "Mailer bag 10x14 in, 100",
+        "code": "3923",
+        "quantity": 40,
+        "rate": 380.0,
+        "amount": 15200.0
+      },
+      {
+        "description": "Mailer bag 12x16 in, 100",
+        "code": "3923",
+        "quantity": 40,
+        "rate": 450.0,
+        "amount": 18000.0
+      },
+      {
+        "description": "Air pillow film roll",
+        "code": "3920",
+        "quantity": 6,
+        "rate": 2400.0,
+        "amount": 14400.0
+      },
+      {
+        "description": "Desiccant sachet, 500",
+        "code": "3824",
+        "quantity": 8,
+        "rate": 520.0,
+        "amount": 4160.0
+      },
+      {
+        "description": "Carton sealer machine",
+        "code": "8422",
+        "quantity": 1,
+        "rate": 6800.0,
+        "amount": 6800.0
+      },
+      {
+        "description": "Thermal label printer ribbon",
+        "code": "9612",
+        "quantity": 10,
+        "rate": 340.0,
+        "amount": 3400.0
+      },
+      {
+        "description": "Pallet, heat treated",
+        "code": "4415",
+        "quantity": 15,
+        "rate": 950.0,
+        "amount": 14250.0
+      },
+      {
+        "description": "Corner board 2 in",
+        "code": "4823",
+        "quantity": 200,
+        "rate": 11.0,
+        "amount": 2200.0
+      },
+      {
+        "description": "Tamper evident tape",
+        "code": "3919",
+        "quantity": 50,
+        "rate": 145.0,
+        "amount": 7250.0
+      }
+    ],
+    "subtotal": 274565.0,
+    "tax_lines": [
+      {
+        "type": "IGST",
+        "rate": 12,
+        "amount": 32947.8
+      }
+    ],
+    "total": 307512.8
+  }
+}

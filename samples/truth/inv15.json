@@ -1,0 +1,58 @@
+{
+  "id": "inv15",
+  "file": "inv15.pdf",
+  "note": "Says 9% CGST and SGST but the amounts are worked out at 6%.",
+  "tags": [
+    "tax maths wrong"
+  ],
+  "expect_flags": [
+    "tax_maths"
+  ],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Hilltop Electricals",
+    "supplier_tax_id": "36HLTPE8810R1Z2",
+    "invoice_number": "HE/26/1502",
+    "invoice_date": "2026-11-22",
+    "due_date": "2026-12-07",
+    "po_number": "PO-7856",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "LED panel light 18 W",
+        "code": "9405",
+        "quantity": 24,
+        "rate": 420.0,
+        "amount": 10080.0
+      },
+      {
+        "description": "MCB 32 A double pole",
+        "code": "8536",
+        "quantity": 6,
+        "rate": 380.0,
+        "amount": 2280.0
+      },
+      {
+        "description": "Copper wire 2.5 sq mm, 90 m coil",
+        "code": "8544",
+        "quantity": 3,
+        "rate": 2950.0,
+        "amount": 8850.0
+      }
+    ],
+    "subtotal": 21210.0,
+    "tax_lines": [
+      {
+        "type": "CGST",
+        "rate": 9.0,
+        "amount": 1272.6
+      },
+      {
+        "type": "SGST",
+        "rate": 9.0,
+        "amount": 1272.6
+      }
+    ],
+    "total": 23755.2
+  }
+}

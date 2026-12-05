@@ -1,0 +1,92 @@
+{
+  "id": "inv03",
+  "file": "inv03.pdf",
+  "note": "Clean text PDF, services with SAC codes, 8 lines.",
+  "tags": [
+    "clean",
+    "services"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Copperkettle IT Services",
+    "supplier_tax_id": "36CPKTL7712H1ZF",
+    "invoice_number": "CKIT/1187",
+    "invoice_date": "2026-11-05",
+    "due_date": "2026-11-20",
+    "po_number": "SR-2041",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "Laptop repair and servicing",
+        "code": "998713",
+        "quantity": 6,
+        "rate": 1250.0,
+        "amount": 7500.0
+      },
+      {
+        "description": "Network cabling per point",
+        "code": "995461",
+        "quantity": 14,
+        "rate": 650.0,
+        "amount": 9100.0
+      },
+      {
+        "description": "Wi-Fi access point setup",
+        "code": "998315",
+        "quantity": 4,
+        "rate": 1500.0,
+        "amount": 6000.0
+      },
+      {
+        "description": "Antivirus licence renewal, 1 year",
+        "code": "997331",
+        "quantity": 20,
+        "rate": 499.0,
+        "amount": 9980.0
+      },
+      {
+        "description": "Printer maintenance visit",
+        "code": "998713",
+        "quantity": 2,
+        "rate": 900.0,
+        "amount": 1800.0
+      },
+      {
+        "description": "Data backup setup",
+        "code": "998315",
+        "quantity": 1,
+        "rate": 3500.0,
+        "amount": 3500.0
+      },
+      {
+        "description": "On-site support hours",
+        "code": "998316",
+        "quantity": 12,
+        "rate": 800.0,
+        "amount": 9600.0
+      },
+      {
+        "description": "Old hardware disposal",
+        "code": "999423",
+        "quantity": 1,
+        "rate": 1200.0,
+        "amount": 1200.0
+      }
+    ],
+    "subtotal": 48680.0,
+    "tax_lines": [
+      {
+        "type": "CGST",
+        "rate": 9.0,
+        "amount": 4381.2
+      },
+      {
+        "type": "SGST",
+        "rate": 9.0,
+        "amount": 4381.2
+      }
+    ],
+    "total": 57442.4
+  }
+}

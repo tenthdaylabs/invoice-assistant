@@ -1,0 +1,57 @@
+{
+  "id": "inv06",
+  "file": "inv06.jpg",
+  "note": "Low resolution phone photo, JPEG, about 720 x 1020 px.",
+  "tags": [
+    "photo",
+    "low resolution"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Riverbend Hardware Mart",
+    "supplier_tax_id": "36RVBND9031M1Z6",
+    "invoice_number": "RHM-55120",
+    "invoice_date": "2026-11-14",
+    "due_date": "2026-12-14",
+    "po_number": "PO-7815",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "PVC pipe 1 in, 3 m",
+        "code": "3917",
+        "quantity": 20,
+        "rate": 260.0,
+        "amount": 5200.0
+      },
+      {
+        "description": "Ball valve 1 in",
+        "code": "8481",
+        "quantity": 10,
+        "rate": 340.0,
+        "amount": 3400.0
+      },
+      {
+        "description": "Teflon tape",
+        "code": "3919",
+        "quantity": 30,
+        "rate": 15.0,
+        "amount": 450.0
+      }
+    ],
+    "subtotal": 9050.0,
+    "tax_lines": [
+      {
+        "type": "CGST",
+        "rate": 9.0,
+        "amount": 814.5
+      },
+      {
+        "type": "SGST",
+        "rate": 9.0,
+        "amount": 814.5
+      }
+    ],
+    "total": 10679.0
+  }
+}

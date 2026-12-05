@@ -1,0 +1,63 @@
+{
+  "id": "inv01",
+  "file": "inv01.pdf",
+  "note": "Clean text PDF, CGST and SGST.",
+  "tags": [
+    "clean"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Bluegrain Office Supplies",
+    "supplier_tax_id": "36BLGRN4821K1ZR",
+    "invoice_number": "BOS/26-27/0412",
+    "invoice_date": "2026-11-03",
+    "due_date": "2026-12-03",
+    "po_number": "PO-7781",
+    "currency": "INR",
+    "line_items": [
+      {
+        "description": "A4 copier paper 75 gsm, ream",
+        "code": "4802",
+        "quantity": 40,
+        "rate": 245.0,
+        "amount": 9800.0
+      },
+      {
+        "description": "Spiral notebook 200 pages",
+        "code": "4820",
+        "quantity": 60,
+        "rate": 68.0,
+        "amount": 4080.0
+      },
+      {
+        "description": "Gel pen blue, box of 10",
+        "code": "9608",
+        "quantity": 25,
+        "rate": 120.0,
+        "amount": 3000.0
+      },
+      {
+        "description": "Envelope 9x12 brown, pack of 50",
+        "code": "4817",
+        "quantity": 10,
+        "rate": 310.0,
+        "amount": 3100.0
+      }
+    ],
+    "subtotal": 19980.0,
+    "tax_lines": [
+      {
+        "type": "CGST",
+        "rate": 9.0,
+        "amount": 1798.2
+      },
+      {
+        "type": "SGST",
+        "rate": 9.0,
+        "amount": 1798.2
+      }
+    ],
+    "total": 23576.4
+  }
+}

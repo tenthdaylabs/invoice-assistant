@@ -1,0 +1,52 @@
+{
+  "id": "inv13",
+  "file": "inv13.pdf",
+  "note": "GBP with 20% VAT, VAT number printed with spaces, no PO.",
+  "tags": [
+    "foreign currency",
+    "no PO"
+  ],
+  "expect_flags": [],
+  "as_of": "2026-12-05",
+  "entry": {
+    "supplier_name": "Quietwater Software Ltd",
+    "supplier_tax_id": "GB123456789",
+    "invoice_number": "QW-INV-0712",
+    "invoice_date": "2026-11-28",
+    "due_date": "2026-12-28",
+    "po_number": null,
+    "currency": "GBP",
+    "line_items": [
+      {
+        "description": "Helpdesk software licence, annual",
+        "code": "HD-ANN",
+        "quantity": 12,
+        "rate": 145.0,
+        "amount": 1740.0
+      },
+      {
+        "description": "Onboarding workshop, half day",
+        "code": "SV-ONB",
+        "quantity": 1,
+        "rate": 650.0,
+        "amount": 650.0
+      },
+      {
+        "description": "Extra storage 100 GB, annual",
+        "code": "ST-100",
+        "quantity": 3,
+        "rate": 48.0,
+        "amount": 144.0
+      }
+    ],
+    "subtotal": 2534.0,
+    "tax_lines": [
+      {
+        "type": "VAT",
+        "rate": 20,
+        "amount": 506.8
+      }
+    ],
+    "total": 3040.8
+  }
+}
