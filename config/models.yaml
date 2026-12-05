@@ -1,0 +1,58 @@
+# Invoice assistant: reading engines and model settings.
+# This is the only file that names a provider, a model or a price.
+# Prices were checked on 2026-12-05 from the provider's public model list
+# (https://openrouter.ai/api/v1/models). They change: check again before you rely on them.
+
+# Engine used when you add an invoice: "offline" (no key, no network) or "model".
+default_engine: offline
+
+# Checks
+checks:
+  amount_tolerance: 0.05        # money difference allowed for rounding
+  tax_tolerance_percent: 0.5    # tax amount may differ from rate x base by this much (percent of the expected tax)
+  low_confidence: 0.80          # fields below this are marked "Low confidence"
+  max_invoice_age_days: 550     # older invoice dates get a warning
+
+# Language model engine. Sends the page images to a hosted vision model and
+# asks for the entry back as JSON that matches a schema.
+model_engine:
+  provider: openrouter
+  model: gemini-flash-lite      # one of the keys under "models" below
+  timeout_seconds: 60
+  max_pages: 4
+  image_dpi: 130
+  send_text_layer: true         # also send the PDF text, when the page has one
+
+providers:
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY   # read at run time from the environment or a git-ignored .env file
+    api_style: openai-chat            # OpenAI compatible /chat/completions
+    extra_headers:
+      X-Title: Invoice assistant (sample data demo)
+
+models:
+  gemini-flash-lite:
+    provider: openrouter
+    id: google/gemini-3.5-flash-lite
+    usd_per_million_input: 0.30
+    usd_per_million_output: 2.50
+    checked: 2026-12-05
+  gpt-mini:
+    provider: openrouter
+    id: openai/gpt-4.1-mini
+    usd_per_million_input: 0.40
+    usd_per_million_output: 1.60
+    checked: 2026-12-05
+  claude-haiku:
+    provider: openrouter
+    id: anthropic/claude-haiku-4.5
+    usd_per_million_input: 1.00
+    usd_per_million_output: 5.00
+    checked: 2026-12-05
+  mistral-small:
+    provider: openrouter
+    id: mistralai/mistral-small-3.2-24b-instruct
+    usd_per_million_input: 0.075
+    usd_per_million_output: 0.20
+    checked: 2026-12-05
