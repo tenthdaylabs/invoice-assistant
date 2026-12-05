@@ -135,6 +135,13 @@ GitHub Actions runs the tests and the offline evaluation on every push and once 
 - No login: the name typed in the header is what goes into the audit log. Run it on one machine for one team.
 - Files up to 20 MB, PDF, PNG and JPG. The model engine sends at most 4 pages.
 
+## Open source
+
+This project is completely open source. Use it, change it, or build on it.
+
+To request a feature or report a wrong read, open an issue on this repository. Requests that make sense for this
+tool get added.
+
 ## Licence
 
 MIT. See `LICENSE`. Fonts in `app/static/fonts/` are under the SIL Open Font License (files included).
