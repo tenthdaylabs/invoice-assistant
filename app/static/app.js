@@ -412,7 +412,7 @@ async function showBatch() {
     const r = await api(`/api/reports/latest?engine=${encodeURIComponent($("#beng").value)}`);
     if (!r.ok) { $("#runstate").textContent = (r.body && r.body.detail) || "No saved run."; return; }
     const s = r.body.summary;
-    $("#runstate").textContent = `Saved run from ${s.run_at.replace("T", " ")}: ${s.invoices} invoices, ${s.engine_detail} engine${s.model ? `, ${s.model}` : ""}.`;
+    $("#runstate").textContent = `Saved run from ${s.run_at.replace("T", " ").replace("+00:00", " UTC").replace("+05:30", " IST")}: ${s.invoices} invoices, ${s.engine_detail} engine.`;
     renderBatch(r.body);
   });
 }
@@ -427,7 +427,8 @@ function renderBatch(rep) {
       <div class="stat dark"><div class="n">${s.wrong_and_not_flagged}</div><div class="l">wrong and NOT flagged</div></div>
       <div class="stat"><div class="n">${s.known_problems_caught}<small>/${s.known_problems}</small></div><div class="l">planted problems caught</div></div>
     </div>
-    <p class="meta">These rules were written while looking at these same sample layouts, so this is a best case. Invoices from other suppliers will do worse.</p>
+    <p class="meta">${s.engine === "offline" ? "These rules were written while looking at these same sample layouts, so this is a best case. Invoices from other suppliers will do worse."
+      : "The model was not tuned on these samples. 17 invented invoices is a small test, and answers can change between runs."}</p>
     <p class="meta">Fields right: ${s.fields_right} of ${s.fields_total}. Seconds per invoice: ${s.seconds_per_invoice}.${s.cost_usd ? ` Cost: $${s.cost_usd.toFixed(4)} for the run, $${(s.cost_usd / s.invoices).toFixed(5)} per invoice.` : ""} OCR installed: ${s.ocr_available ? "yes" : "no"}.</p>
     <div class="card" style="padding:4px 8px"><table class="res"><thead><tr><th>Invoice</th><th>What is hard</th><th>Fields right</th><th>Flags raised</th><th>Result</th></tr></thead><tbody>
     ${rep.invoices.map((r, i) => `<tr class="rowin" style="animation-delay:${i * 90}ms"><td><b>${esc(r.id)}</b></td><td>${esc(r.tags.join(", "))}</td>
