@@ -26,7 +26,7 @@ jobs:
         run: python -m pytest -q
       - name: Offline evaluation
         run: python scripts/evaluate.py --out ci-report
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: evaluation-${{ matrix.python-version }}
           path: ci-report/
