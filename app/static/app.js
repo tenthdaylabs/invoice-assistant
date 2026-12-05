@@ -395,6 +395,7 @@ async function showBatch() {
     <p class="sub">Runs the reading engine and the checks on all ${samples.body.length} invented sample invoices and compares every field with the known right answer.</p>
     <div class="row"><button class="btn big" id="run">Run all ${samples.body.length} samples</button>
       <span class="engine">Engine <select id="beng"><option value="offline">Offline (no key)</option><option value="model">Language model</option></select></span>
+      <button class="btn ghost" id="saved">Show the last saved run</button>
       <span id="runstate" class="meta"></span></div>
     <div id="result"></div>`;
   $("#beng").value = engineChoice();
@@ -405,6 +406,13 @@ async function showBatch() {
     $("#run").disabled = false;
     if (!r.ok) { $("#runstate").textContent = (r.body && r.body.detail) || "Failed."; return; }
     $("#runstate").textContent = `Ran ${r.body.summary.invoices} invoices in ${r.body.summary.seconds_total} s with the ${r.body.summary.engine_detail} engine.`;
+    renderBatch(r.body);
+  });
+  $("#saved").addEventListener("click", async () => {
+    const r = await api(`/api/reports/latest?engine=${encodeURIComponent($("#beng").value)}`);
+    if (!r.ok) { $("#runstate").textContent = (r.body && r.body.detail) || "No saved run."; return; }
+    const s = r.body.summary;
+    $("#runstate").textContent = `Saved run from ${s.run_at.replace("T", " ")}: ${s.invoices} invoices, ${s.engine_detail} engine${s.model ? `, ${s.model}` : ""}.`;
     renderBatch(r.body);
   });
 }
@@ -420,7 +428,7 @@ function renderBatch(rep) {
       <div class="stat"><div class="n">${s.known_problems_caught}<small>/${s.known_problems}</small></div><div class="l">planted problems caught</div></div>
     </div>
     <p class="meta">These rules were written while looking at these same sample layouts, so this is a best case. Invoices from other suppliers will do worse.</p>
-    <p class="meta">Fields right: ${s.fields_right} of ${s.fields_total}. Seconds per invoice: ${s.seconds_per_invoice}.${s.cost_usd ? ` Cost: $${s.cost_usd.toFixed(4)}.` : ""} OCR installed: ${s.ocr_available ? "yes" : "no"}.</p>
+    <p class="meta">Fields right: ${s.fields_right} of ${s.fields_total}. Seconds per invoice: ${s.seconds_per_invoice}.${s.cost_usd ? ` Cost: $${s.cost_usd.toFixed(4)} for the run, $${(s.cost_usd / s.invoices).toFixed(5)} per invoice.` : ""} OCR installed: ${s.ocr_available ? "yes" : "no"}.</p>
     <div class="card" style="padding:4px 8px"><table class="res"><thead><tr><th>Invoice</th><th>What is hard</th><th>Fields right</th><th>Flags raised</th><th>Result</th></tr></thead><tbody>
     ${rep.invoices.map((r, i) => `<tr class="rowin" style="animation-delay:${i * 90}ms"><td><b>${esc(r.id)}</b></td><td>${esc(r.tags.join(", "))}</td>
       <td>${r.fields_right}/${r.fields_total}</td><td>${r.flags.length ? esc(r.flags.map((f) => CHECK_LABELS[f] || f).join(", ")) : "none"}</td>

@@ -77,7 +77,7 @@ class ModelEngine(Engine):
             return self._api_key
         load_dotenv()
         env = self.provider.get("api_key_env", "")
-        key = os.environ.get(env, "")
+        key = os.environ.get(env, "").strip()
         if not key:
             raise ModelEngineError(f"No API key. Set {env} in the environment or in a .env file next to run.sh.")
         return key
@@ -183,9 +183,13 @@ class ModelEngine(Engine):
                 conf[f] = 0.5
         u = resp.get("usage") or {}
         tin, tout = int(u.get("prompt_tokens", 0) or 0), int(u.get("completion_tokens", 0) or 0)
-        cost = tin / 1e6 * float(self.model.get("usd_per_million_input", 0)) + \
+        est = tin / 1e6 * float(self.model.get("usd_per_million_input", 0)) + \
             tout / 1e6 * float(self.model.get("usd_per_million_output", 0))
-        usage = {"tokens_in": tin, "tokens_out": tout, "cost_usd": round(cost, 6), "model": self.model["id"]}
-        if "cost" in u:
-            usage["provider_cost_usd"] = u["cost"]
+        usage = {"tokens_in": tin, "tokens_out": tout, "cost_usd_from_config": round(est, 6), "model": self.model["id"]}
+        if isinstance(u.get("cost"), (int, float)):
+            usage["cost_usd"] = round(float(u["cost"]), 6)  # the cost the provider reports
+            usage["cost_source"] = "provider"
+        else:
+            usage["cost_usd"] = round(est, 6)
+            usage["cost_source"] = "config prices"
         return ReadResult(entry, conf, self.detail, time.perf_counter() - t0, {}, notes, usage, "image")

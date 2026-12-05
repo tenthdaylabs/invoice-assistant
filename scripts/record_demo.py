@@ -155,7 +155,7 @@ def compare(entry: dict, truth: dict) -> dict:
     return {"fields_right": len(right), "fields_total": len(FIELDS), "wrong_fields": [f for f in FIELDS if f not in right]}
 
 
-async def run(out: Path, base: str, engine: str):
+async def run(out: Path, base: str, engine: str, batch_saved: bool = False):
     from playwright.async_api import async_playwright
 
     truths = {t["id"]: t for t in load_truths()}
@@ -214,7 +214,8 @@ async def run(out: Path, base: str, engine: str):
         exp = get_json(f"{base}/api/export.json")
         facts["clips"]["01_clean_invoice"] = {
             "file": "01_clean_invoice.mp4", "seconds": dur1, "sample": clean, "note": truths[clean]["note"],
-            "engine": inv["read"]["engine"], "read_from": inv["read"]["source"],
+            "engine": inv["read"]["engine"], "model": (inv["read"].get("usage") or {}).get("model"),
+            "cost_usd": (inv["read"].get("usage") or {}).get("cost_usd"), "read_from": inv["read"]["source"],
             "read_seconds": inv["read"]["seconds"], **compare(inv["read"]["entry"], truths[clean]["entry"]),
             "checks_open_after_read": (inv["checks"] or {}).get("failed", []),
             "approved_by": inv["decided_by"], "changed_by_hand": list(inv["audit"][-1]["detail"]["changed_by_hand"]),
@@ -280,7 +281,8 @@ async def run(out: Path, base: str, engine: str):
         last = inv["audit"][-1]["detail"]
         facts["clips"]["02_hard_invoice"] = {
             "file": "02_hard_invoice.mp4", "seconds": dur2, "sample": hard, "note": truths[hard]["note"],
-            "engine": read_inv["read"]["engine"], "read_from": read_inv["read"]["source"],
+            "engine": read_inv["read"]["engine"], "model": (read_inv["read"].get("usage") or {}).get("model"),
+            "cost_usd": (read_inv["read"].get("usage") or {}).get("cost_usd"), "read_from": read_inv["read"]["source"],
             "read_seconds": read_inv["read"]["seconds"], **compare(read_entry, t),
             "checks_open_after_read": read_inv["checks"]["failed"],
             "fields_flagged_after_read": sorted(read_inv["checks"]["flags"]),
@@ -295,7 +297,7 @@ async def run(out: Path, base: str, engine: str):
         await page.select_option("#beng", engine)
         await rec.start()
         await hu.wait(1000)
-        await hu.click("#run", ms=800, after=200)
+        await hu.click("#saved" if batch_saved else "#run", ms=800, after=200)
         await page.wait_for_selector(".stats", timeout=600000)
         await hu.move(820, 300, 600)
         await hu.wait(2600)
@@ -308,17 +310,25 @@ async def run(out: Path, base: str, engine: str):
         dur3 = await rec.stop(out / "03_batch_result.mp4")
         await browser.close()
 
-    from app.evaluate import evaluate
-    rep = evaluate(engine)
+    if batch_saved:
+        rep = get_json(f"{base}/api/reports/latest?engine={engine}")
+        how = (f"The clip shows the saved report of the run at {rep['summary']['run_at']} "
+               "(button 'Show the last saved run'), not a new run. Numbers below are that report.")
+    else:
+        from app.evaluate import evaluate
+        rep = evaluate(engine)
+        how = "Numbers below come from a second run of the same evaluation, right after the recording."
     s = rep["summary"]
+    facts["model"] = s.get("model")
     facts["clips"]["03_batch_result"] = {
-        "file": "03_batch_result.mp4", "seconds": dur3, "engine": s["engine_detail"],
-        "note": "Numbers below come from a second run of the same evaluation, right after the recording.",
+        "file": "03_batch_result.mp4", "seconds": dur3, "engine": s["engine_detail"], "model": s.get("model"),
+        "note": how,
         "summary": s, "per_field_match_rate": rep["per_field"],
         "failed": [{"id": r["id"], "tags": r["tags"], "outcome": r["outcome"], "reasons": r["reasons"]}
                    for r in rep["invoices"] if not r["pass"]],
-        "caveat": "The offline rules were written while looking at these sample layouts (inv16 and inv17 excepted), "
-                  "so the offline numbers are a best case.",
+        "caveat": ("The offline rules were written while looking at these sample layouts (inv16 and inv17 excepted), "
+                   "so the offline numbers are a best case.") if engine == "offline" else
+                  "The model was not tuned on these samples; the prompt is generic.",
     }
     (out / "facts.json").write_text(json.dumps(facts, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: v.get("seconds") for k, v in facts["clips"].items()}))
@@ -329,6 +339,8 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "recordings"))
     ap.add_argument("--engine", default="offline")
     ap.add_argument("--url", help="use a running server instead of starting one (its data must be empty)")
+    ap.add_argument("--batch-saved", action="store_true",
+                    help="clip 3 shows the last saved report instead of a new (paid) run")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -340,7 +352,7 @@ def main():
         proc = start_server(port, Path(tempfile.mkdtemp(prefix="ia-demo-")))
         base = f"http://127.0.0.1:{port}"
     try:
-        asyncio.run(run(out, base, a.engine))
+        asyncio.run(run(out, base, a.engine, a.batch_saved))
     finally:
         if proc:
             proc.terminate()

@@ -249,6 +249,25 @@ def create_app(data: Path | None = None) -> FastAPI:
             r.pop("fields", None)
         return rep
 
+    @app.get("/api/reports/latest")
+    def latest_report(engine: str = "offline"):
+        best = None
+        for p in (ROOT / "reports").glob("*.json"):
+            try:
+                rep = json.loads(p.read_text(encoding="utf-8"))
+                if rep["summary"]["engine"] != engine.split(":")[0]:
+                    continue
+            except Exception:
+                continue
+            if best is None or rep["summary"]["run_at"] > best["summary"]["run_at"]:
+                best = rep
+        if not best:
+            raise HTTPException(404, "No saved report for this engine. Run scripts/evaluate.py first.")
+        for r in best["invoices"]:
+            r.pop("fields", None)
+        best["saved"] = True
+        return best
+
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
     @app.get("/")

@@ -30,6 +30,9 @@ providers:
     api_style: openai-chat            # OpenAI compatible /chat/completions
     extra_headers:
       X-Title: Invoice assistant (sample data demo)
+    extra_body:
+      usage:
+        include: true                 # ask the provider to report the cost of each call
 
 models:
   gemini-flash-lite:

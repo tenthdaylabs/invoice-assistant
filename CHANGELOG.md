@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Model engine: record the cost the provider reports for each call (falls back to config prices).
+- Evaluation: `--max-usd` stops a paid run once the budget is spent; a run stops at once if the first call fails.
+- Batch test page: "Show the last saved run" displays the newest saved report without a new paid run.
+
 ## 0.1.0 - 2026-12-05
 
 First version.

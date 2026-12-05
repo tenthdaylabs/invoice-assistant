@@ -73,7 +73,7 @@ def _short(f, v):
 
 
 def evaluate(engine: Engine | str = "offline", samples: Path = SAMPLES, settings: dict | None = None,
-             progress=None) -> dict:
+             progress=None, max_usd: float | None = None) -> dict:
     cfg = load_config()
     eng = engine if isinstance(engine, Engine) else get_engine(engine, cfg)
     settings = settings or cfg.get("checks", {})
@@ -81,7 +81,11 @@ def evaluate(engine: Engine | str = "offline", samples: Path = SAMPLES, settings
     seen: dict[tuple, str] = {}
     rows = []
     started = time.perf_counter()
+    spent, stopped = 0.0, None
     for n, t in enumerate(truths, 1):
+        if max_usd is not None and spent >= max_usd:
+            stopped = f"Stopped before {t['id']}: spent ${spent:.4f}, budget ${max_usd:.4f}."
+            break
         path = samples / "invoices" / t["file"]
         t0 = time.perf_counter()
         error = None
@@ -90,9 +94,12 @@ def evaluate(engine: Engine | str = "offline", samples: Path = SAMPLES, settings
             res = eng.read(doc)
             entry, conf, doubts, usage, source, notes = res.entry, res.confidence, res.doubts, res.usage, res.source, res.notes
         except Exception as exc:  # an engine failure is a result too
+            if n == 1 and not isinstance(engine, Engine) and engine != "offline":
+                raise  # the first call failed: do not repeat a broken setup 17 times
             error = f"{type(exc).__name__}: {exc}"
             entry, conf, doubts, usage, source, notes = {f: None for f in FIELDS}, {}, [], {}, "", []
         secs = time.perf_counter() - t0
+        spent += float((usage or {}).get("cost_usd") or 0)
         as_of = date.fromisoformat(t.get("as_of", date.today().isoformat()))
         ck = run_checks(entry, conf, doubts, lambda s, k: seen.get((s, k)), today=as_of, settings=settings)
         if entry.get("invoice_number"):
@@ -161,6 +168,9 @@ def evaluate(engine: Engine | str = "offline", samples: Path = SAMPLES, settings
         "seconds_total": round(time.perf_counter() - started, 2),
         "seconds_per_invoice": round(sum(r["seconds"] for r in rows) / len(rows), 2) if rows else 0,
         "tokens_in": tok_in, "tokens_out": tok_out, "cost_usd": round(cost, 6), "outcomes": outcomes,
+        "cost_source": sorted({(r["usage"] or {}).get("cost_source", "") for r in rows} - {""}),
+        "model": next(((r["usage"] or {}).get("model") for r in rows if (r["usage"] or {}).get("model")), None),
+        "stopped": stopped, "samples_total": len(truths),
     }
     return {"summary": summary, "per_field": per_field, "invoices": rows}
 
@@ -182,17 +192,23 @@ def to_markdown(rep: dict) -> str:
          f"{s['wrong_and_not_flagged']}",
          f"- Known problems planted in the samples: {s['known_problems']}, caught by the checks: {s['known_problems_caught']}",
          f"- Seconds per invoice: {s['seconds_per_invoice']} (total {s['seconds_total']} s)"]
+    if s.get("model"):
+        L.append(f"- Model: {s['model']}")
     if s["tokens_in"] or s["cost_usd"]:
         L.append(f"- Tokens: {s['tokens_in']} in, {s['tokens_out']} out. Cost: ${s['cost_usd']:.4f} "
-                 f"(${s['cost_usd'] / max(1, s['invoices']):.5f} per invoice)")
+                 f"(${s['cost_usd'] / max(1, s['invoices']):.5f} per invoice; source: {', '.join(s.get('cost_source') or ['n/a'])})")
+    if s.get("stopped"):
+        L.append(f"- RUN STOPPED EARLY: {s['stopped']} Only {s['invoices']} of {s['samples_total']} invoices were read.")
     L += ["", "## Match rate per field", "", "| Field | Right |", "|---|---|"]
     for f, v in rep["per_field"].items():
         L.append(f"| {LABELS[f]} | {round(v * s['invoices'])}/{s['invoices']} ({v * 100:.0f}%) |")
-    L += ["", "## Per invoice", "", "| Invoice | What is hard | Read from | Fields right | Flags raised | Result | Seconds |",
-          "|---|---|---|---|---|---|---|"]
+    L += ["", "## Per invoice", "", "| Invoice | What is hard | Read from | Fields right | Flags raised | Result | Seconds | Cost (USD) |",
+          "|---|---|---|---|---|---|---|---|"]
     for r in rep["invoices"]:
+        c = (r["usage"] or {}).get("cost_usd")
         L.append(f"| {r['id']} | {', '.join(r['tags'])} | {r['source']} | {r['fields_right']}/{r['fields_total']} | "
-                 f"{', '.join(r['flags']) or 'none'} | {'PASS' if r['pass'] else 'FAIL'}: {r['outcome']} | {r['seconds']} |")
+                 f"{', '.join(r['flags']) or 'none'} | {'PASS' if r['pass'] else 'FAIL'}: {r['outcome']} | {r['seconds']} | "
+                 f"{'' if c is None else f'{c:.5f}'} |")
     fails = [r for r in rep["invoices"] if r["reasons"]]
     if fails:
         L += ["", "## What went wrong", ""]

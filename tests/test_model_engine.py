@@ -116,3 +116,22 @@ def test_missing_key_message(doc, monkeypatch, tmp_path):
 def test_unknown_model_key():
     with pytest.raises(ModelEngineError):
         ModelEngine(load_config(), model_key="no-such-model")
+
+
+def test_provider_reported_cost_wins(doc):
+    res = engine(lambda r: ok_response(json.dumps(ENTRY), {"prompt_tokens": 10, "completion_tokens": 5, "cost": 0.0123})).read(doc)
+    assert res.usage["cost_usd"] == 0.0123 and res.usage["cost_source"] == "provider"
+
+
+def test_budget_stops_the_evaluation():
+    from app.evaluate import evaluate
+
+    class Paid(ModelEngine):
+        def read(self, d):
+            from app.engines.base import ReadResult
+            from app.schema import empty_entry
+            return ReadResult(empty_entry(), {}, "model (fake)", 0.0, usage={"cost_usd": 0.01})
+
+    eng = Paid(load_config(), transport=fake(lambda r: ok_response("{}")), api_key=FAKE_KEY)
+    rep = evaluate(eng, max_usd=0.025)
+    assert rep["summary"]["invoices"] == 3 and rep["summary"]["stopped"]
