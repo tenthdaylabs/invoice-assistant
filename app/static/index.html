@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Invoice assistant</a>
+  <nav>
+    <a href="#/" data-nav="list">Invoices</a>
+    <a href="#/batch" data-nav="batch">Batch test</a>
+  </nav>
+  <label class="who">Your name <input id="who" type="text" autocomplete="off" placeholder="Type your name"></label>
+</header>
+<div class="sampleband">Sample data only. Every invoice here is invented. A person approves every entry.</div>
+<main id="view" aria-live="polite"></main>
+<div id="pointer" aria-hidden="true"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
