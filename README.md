@@ -10,6 +10,12 @@ invoices or client data to it.
 
 Last verified: 2026-12-05
 
+## Demo
+
+https://github.com/user-attachments/assets/cb4aa059-1ef9-4546-83af-786c8f4ee07d
+
+The full demo, 62 seconds, sample data only. Also on YouTube: https://youtube.com/shorts/PbFyc8Vt36I
+
 ## What it does
 
 1. You add an invoice (PDF, PNG or JPG), or pick one of the sample invoices.
